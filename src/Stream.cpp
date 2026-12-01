@@ -1490,6 +1490,29 @@ bool Stream::removeFrontRxBuffer(uint32_t dataSize)
     return true;
 }
 
+bool Stream::removeBackRxBuffer(uint32_t dataSize)
+{
+    errorCode = STREAM_OK;
+    if (dataSize == 0) return true;
+    if (dataSize > availableRx())
+    {
+        errorCode = STREAM_ERR_PARAM;
+        return false;
+    }
+
+    if (_rxType == BUFFER_RING)
+    {
+        _rxHead = (_rxHead >= dataSize)
+            ? _rxHead - dataSize
+            : _rxBufferSize - (dataSize - _rxHead);
+        return true;
+    }
+
+    _rxPosition -= dataSize;
+    _rxBuffer[_rxPosition] = '\0';
+    return true;
+}
+
 #if defined(_PLATFORM_PC_)
     bool Stream::popFrontTxBuffer(std::string& out, uint32_t dataSize)
     {

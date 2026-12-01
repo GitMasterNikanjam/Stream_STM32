@@ -662,6 +662,13 @@ public:
     bool removeFrontRxBuffer(uint32_t dataSize = 1);
 
     /**
+     * @brief Remove bytes from the back of the RX buffer.
+     * @return True if the requested bytes were removed.
+     * @pre The caller must prevent concurrent reads and writes to the RX buffer.
+     */
+    bool removeBackRxBuffer(uint32_t dataSize);
+
+    /**
      * @brief Write data Tx buffer.
      * @note - Clear any previouse data on Tx buffer.
      * @return true if succeeded.
